@@ -754,17 +754,22 @@ try{
 
 var sb=supabase.createClient('https://kzciovttxebewsnrcyzp.supabase.co','sb_publishable_SNKh_e-0AUfaEiTnuGJoFA_blmlPhMq');
 function toLocal(p){return {id:p.id,login:p.login,stars:p.stars||0,xp:p.xp||0,badge:p.badge||'',frame:p.frame||null,isAdmin:!!p.is_admin,owned:{},quests:{}}}
+function tok(){try{return localStorage.getItem('uppz_token')||''}catch(x){return ''}}
+function setTok(t){try{if(t)localStorage.setItem('uppz_token',t);else localStorage.removeItem('uppz_token')}catch(x){}}
+function applyMe(d){
+  S.accounts=[{id:d.id,login:d.login,stars:d.stars||0,xp:d.xp||0,badge:d.badge||'',frame:d.frame||null,isAdmin:!!d.is_admin,prizes:d.prizes||{},owned:{},quests:{}}];
+  S.cur=d.id;
+}
 function loadMe(){
-  return sb.auth.getUser().then(function(r){
-    var u=r.data&&r.data.user;
-    if(!u){S.accounts=[];S.cur=null;return null}
-    return sb.from('profiles').select('*').eq('id',u.id).single().then(function(q){
-      if(q.error)throw q.error;
-      S.accounts=[toLocal(q.data)];S.cur=q.data.id;return syncMe().then(function(){return S.accounts[0]});
-    });
+  var t=tok();
+  if(!t){S.accounts=[];S.cur=null;return Promise.resolve(null)}
+  return sb.rpc('me',{p_token:t}).then(function(r){
+    if(r.error){setTok('');S.accounts=[];S.cur=null;return null}
+    applyMe(r.data);return S.accounts[0];
   });
 }
-function emailOf(l){return l.toLowerCase()+'@uppz.local'}
+
+function emailOf(l){return l.toLowerCase()+'@uppzbot.com'}
 function cur(){return S.cur?find(S.cur):null}
 function render(){
   $('admin').classList.toggle('hide',!(cur()&&cur().isAdmin));
@@ -831,35 +836,34 @@ function fail(t){$('amsg').textContent=t}
 function busy(on){var g=$('go');g.disabled=on;g.textContent=on?'Подождите…':(mode==='login'?'Войти':'Создать аккаунт')}
 function enter(a){S.cur=a.id;save();$('lg').value='';$('pw').value='';$('amsg').textContent='';render()}
 
+function friendly(e){return (e&&e.message)||String(e)}
 function submitAuth(){
   if($('go').disabled)return;
   var l=$('lg').value.trim(),p=$('pw').value;
   if(mode==='login'){
     if(!l||!p){fail('Неверный логин или пароль.');return}
     busy(true);
-    sb.auth.signInWithPassword({email:emailOf(l),password:p}).then(function(r){
-      if(r.error){fail('Неверный логин или пароль.');return}
+    sb.rpc('login',{p_login:l,p_pass:p}).then(function(r){
+      if(r.error){fail(friendly(r.error));return}
+      setTok(r.data);
       return loadMe().then(function(){$('lg').value='';$('pw').value='';$('amsg').textContent='';render()});
-    }).catch(function(){fail('Не удалось выполнить вход. Попробуй ещё раз.')}).then(function(){busy(false)});
+    }).catch(function(x){fail(friendly(x))}).then(function(){busy(false)});
   }else{
     if(!/^[A-Za-z0-9_]{3,16}$/.test(l)){fail('Логин: 3–16 символов, латинские буквы, цифры и _.');return}
     if(p.length<6){fail('Пароль должен быть не короче 6 символов.');return}
     busy(true);
-    sb.auth.signUp({email:emailOf(l),password:p,options:{data:{login:l}}}).then(function(r){
-      if(r.error){
-        var m=(r.error.message||'').toLowerCase();
-        fail(m.indexOf('already')>=0?'Этот логин уже занят.':'Ошибка: '+r.error.message);
-        return;
-      }
+    sb.rpc('register',{p_login:l,p_pass:p}).then(function(r){
+      if(r.error){fail(friendly(r.error));return}
+      setTok(r.data);
       return loadMe().then(function(){$('lg').value='';$('pw').value='';$('amsg').textContent='';render()});
-    }).catch(function(e){fail('Ошибка: '+((e&&e.message)||e))}).then(function(){busy(false)});
+    }).catch(function(x){fail(friendly(x))}).then(function(){busy(false)});
   }
 }
 $('go').addEventListener('click',submitAuth);
 $('guestgo').addEventListener('click',function(){toast('Гостевой вход отключён. Зарегистрируйся или войди.')});
 ['lg','pw'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();submitAuth()}})});
 
-$('out').addEventListener('click',function(){sb.auth.signOut().then(function(){S.accounts=[];S.cur=null;setMode('login');render()})});
+$('out').addEventListener('click',function(){var t=tok();setTok('');S.accounts=[];S.cur=null;setMode('login');render();if(t)sb.rpc('logout',{p_token:t})});
 
 $('cp').addEventListener('click',function(){
   var b=$('cp'),id=cur().id;
@@ -1075,19 +1079,14 @@ function buildStripL(win){
 function cOffL(idx,j){return $('stripl').parentNode.clientWidth/2-(idx*(TW+GAP)+TW/2)+j}
 buildStripL('bear');
 $('stripl').style.transform='translateX('+cOffL(3,0)+'px)';
-function srvOpen(caseId){return sb.rpc('open_case',{p_case:caseId})}
+function srvOpen(caseId){return sb.rpc('open_case',{p_token:tok(),p_case:caseId})}
 function syncMe(){
-  var c=cur();if(!c)return Promise.resolve();
-  return Promise.all([
-    sb.from('profiles').select('stars,xp').eq('id',c.id).single(),
-    sb.from('user_items').select('item_id,qty').eq('user_id',c.id)
-  ]).then(function(a){
-    if(a[0].data){c.stars=a[0].data.stars;c.xp=a[0].data.xp}
-    if(a[1].data){c.prizes={};a[1].data.forEach(function(x){c.prizes[x.item_id]=x.qty})}
-    render();
+  var t=tok();
+  if(!t||!cur())return Promise.resolve();
+  return sb.rpc('me',{p_token:t}).then(function(r){
+    if(!r.error&&cur()){var c=cur();c.stars=r.data.stars;c.xp=r.data.xp;c.prizes=r.data.prizes||{};render()}
   }).catch(function(){});
-}
-function lOpen(){
+}function lOpen(){
   var c=cur();
   if(!c){ovl.classList.remove('open');openM();return}
   if(lSpin)return;
@@ -1385,7 +1384,7 @@ function resolvePrize(sell){
   var c=cur(),k=ov5.dataset.k;
   ov5.classList.remove('open');
   if(!c)return;
-  if(sell){sb.rpc('sell_item',{p_item:k}).then(function(r){if(r.error)toast('Ошибка продажи: '+r.error.message);return syncMe()})}
+  if(sell){sb.rpc('sell_item',{p_token:tok(),p_item:k}).then(function(r){if(r.error)toast('Ошибка продажи: '+r.error.message);return syncMe()})}
   else{syncMe()}
 }
 $('psell').addEventListener('click',function(){resolvePrize(true)});
