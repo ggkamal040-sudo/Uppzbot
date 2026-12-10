@@ -1795,7 +1795,7 @@ $('give').addEventListener('click',function(){
 });
 
 var upF=null,upT=null,upBusy=false;
-function upChance(f,t){return Math.max(1,Math.min(90,Math.round(VAL[f]/VAL[t]*95)))}
+function upChance(f,t){return Math.max(0.01,Math.min(90,Math.round(60*VAL[f]/VAL[t]*100)/100))}
 function upBtn(k,n,sel,on,dis,badge){
   var b=document.createElement('button');b.type='button';b.className='it'+(sel?' sel':'')+(dis?' dis':'');
   b.setAttribute('style','--rc:'+RAR[k][1]);
