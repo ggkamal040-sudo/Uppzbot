@@ -594,15 +594,15 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
       <div class="stat"><div class="k">🎒 Инвентарь</div><div class="inv" id="pinv"></div><div class="k" style="margin-top:14px">История прокруток</div><div class="hist" id="phist"></div></div>
       <div class="box hide" id="admin">
         <h4>⚙️ Админ-панель</h4>
-        <p>Выдать звёзды пользователю по ID</p>
-        <label for="tid">ID пользователя</label>
+        <p>Выдать звёзды пользователю по нику</p>
+        <label for="tid">Ник пользователя</label>
         <input id="tid" inputmode="numeric" autocomplete="off">
         <label for="amt">Количество звёзд</label>
         <input id="amt" type="number" min="1" inputmode="numeric" autocomplete="off">
         <button type="button" class="btn" id="give">Выдать звёзды</button>
         <div class="msg" id="msg" role="status"></div>
         <h4 style="margin-top:22px">🏅 Выдать статус</h4>
-        <label for="bid">ID пользователя</label>
+        <label for="bid">Ник пользователя</label>
         <input id="bid" inputmode="numeric" autocomplete="off">
         <label for="bn">Название статуса</label>
         <input id="bn" maxlength="20" autocomplete="off" placeholder="Креатор">
@@ -985,17 +985,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov2.classLi
 
 Array.prototype.forEach.call(document.querySelectorAll('.chp'),function(b){b.addEventListener('click',function(){$('bn').value=b.textContent})});
 function setBadge(remove){
-  var c=cur(),m=$('bmsg');
-  if(!c||!c.isAdmin)return;
-  m.style.color='';
-  var id=$('bid').value.trim(),nm=$('bn').value.trim().slice(0,20),a=find(id);
-  if(!id){m.textContent='Введите ID пользователя.';return}
-  if(!a){m.textContent='Такого ID нет на этом устройстве.';return}
-  if(!remove&&!nm){m.textContent='Введите название статуса.';return}
-  if(remove){delete a.badge}else{a.badge=nm}
-  save();render();
-  m.style.color='#7ee0a8';
-  m.textContent=remove?'Статус убран у '+a.login+'.':'Игроку '+a.login+' выдан статус «'+nm+'».';
+  var c=cur();if(!c||!c.isAdmin)return;
+  adminRun(remove?'clear_badge':'set_badge',$('bid').value.trim(),remove?null:$('bn').value.trim(),$('bmsg'));
 }
 $('bset').addEventListener('click',function(){setBadge(false)});
 $('bdel').addEventListener('click',function(){setBadge(true)});
@@ -1723,10 +1714,8 @@ $('giftgrid').addEventListener('click',function(e){
   m.style.color='#7ee0a8';m.textContent='Выдано: '+NAMES[k]+' ×'+n+' ✓';
 });
 $('ggo').addEventListener('click',function(){
-  var nick=$('gn').value.trim(),amt=parseInt($('gs').value,10),s=$('astat');
-  if(!nick||!(amt>0)){s.style.color='';s.textContent='Введи ник и количество звёзд.';return}
-  commit(function(n){n.grants=(n.grants||[]).concat([{id:'g'+Date.now().toString(36)+Math.floor(Math.random()*1e4),nick:nick,n:amt}]).slice(-200)},'Игроку '+nick+' выдано '+amt+' ★.');
-  $('gn').value='';$('gs').value='';
+  var c=cur();if(!c||!c.isAdmin)return;
+  adminRun('grant_stars',$('gn').value.trim(),$('gs').value,$('astat'));
 });
 $('bgo').addEventListener('click',function(){
   var id=$('bk').value.trim(),s=$('astat');
@@ -1758,16 +1747,18 @@ $('acgo').addEventListener('click',function(){
   sha(v).then(function(h){commit(function(n){n.ah=h},'Код доступа изменён.');$('ac').value=''});
 });
 
+function adminRun(action,nick,val,msgEl){
+  if(!nick){msgEl.style.color='#ff8fa0';msgEl.textContent='Введи ник пользователя.';return}
+  msgEl.style.color='';msgEl.textContent='Выполняю…';
+  sb.rpc('admin_run',{p_token:tok(),p_action:action,p_login:nick,p_value:(val==null?null:String(val))}).then(function(r){
+    if(r.error){msgEl.style.color='#ff8fa0';msgEl.textContent='Ошибка: '+r.error.message;return}
+    msgEl.style.color='#7ee0a8';msgEl.textContent=r.data.message;
+    syncMe();
+  }).catch(function(e){msgEl.style.color='#ff8fa0';msgEl.textContent='Ошибка: '+((e&&e.message)||e)});
+}
 $('give').addEventListener('click',function(){
-  var c=cur(),m=$('msg');
-  if(!c||!c.isAdmin)return;
-  var tid=$('tid').value.trim(),n=parseInt($('amt').value,10);
-  if(!tid){m.textContent='Введите ID пользователя.';return}
-  if(!(n>0)){m.textContent='Введите количество звёзд.';return}
-  var t=find(tid);
-  if(!t){m.textContent='Такого ID нет на этом устройстве. Для других людей нужна база данных.';return}
-  t.stars=(t.stars||0)+n;save();render();
-  m.textContent='Выдано '+n+' ★ пользователю '+t.login+'.';
+  var c=cur();if(!c||!c.isAdmin)return;
+  adminRun('grant_stars',$('tid').value.trim(),$('amt').value,$('msg'));
 });
 
 var upF=null,upT=null,upBusy=false;
