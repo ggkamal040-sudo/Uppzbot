@@ -213,7 +213,7 @@ button.it:active{transform:scale(.95)}
 @keyframes luxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 #ltile{position:relative;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#130b22,#130b22) padding-box,linear-gradient(135deg,#ffe28a,#ff9d2e 40%,#c45cff 75%,#ffe28a) border-box;box-shadow:0 0 18px rgba(255,170,50,.3);box-shadow:0 0 18px rgba(255,170,50,.3)}
 #ltile::before{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:luxshine 3.6s ease-in-out infinite;pointer-events:none;z-index:2}
-#ltile::after{display:none;content:"";position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:999px;color:#2a1500;background:linear-gradient(135deg,#fff0a8,#ffb42e);box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
+.ctile.lux::after{display:none;content:"";position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:999px;color:#2a1500;background:linear-gradient(135deg,#fff0a8,#ffb42e);box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3}
 #ltile .cn{font-weight:800;background:linear-gradient(90deg,#fff3b0,#ffc43d,#fff3b0);-webkit-background-clip:text;background-clip:text;color:transparent}
 #ltile .cpr{color:#ffd36b;font-weight:700}
 .modal.lux{position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 45% at 50% 0%,#3d1d78 0%,rgba(61,29,120,0) 100%),linear-gradient(#150a29,#0d0618);border:1.5px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1.5px rgba(255,200,90,.55),0 0 60px rgba(196,92,255,.35)}
@@ -336,7 +336,7 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
   <div class="logo">uppz<span>Bot</span></div>
   <div class="hr"><button type="button" class="promob" id="promob" aria-label="Промокоды" aria-haspopup="dialog">🎁<i id="pdot"></i></button><button type="button" class="chip" id="open" aria-haspopup="dialog"><span class="avatar" id="hav">?</span><span class="nm" id="hnm">Войти</span></button></div>
 </header>
-<div class="bar hide" id="bar"><div class="stp" id="hst">0 ★</div><button type="button" class="pay" id="pay">Пополнить</button><button type="button" class="wd" id="wd">Вывести</button><button type="button" class="outb" id="out2">Выйти</button></div>
+<div class="bar hide" id="bar"><div class="stp" id="hst">0 ★</div><button type="button" class="pay" id="pay">Пополнить</button><button type="button" class="outb" id="out2">Выйти</button></div>
 <div class="msg" id="paymsg" style="padding:0 18px;margin:6px 0 0"></div>
 <nav class="nav"><button type="button" class="nb on" data-t="cases">Кейсы</button><button type="button" class="nb" data-t="quests">Квесты</button><button type="button" class="nb" data-t="up">Апгрейд</button><button type="button" class="nb" data-t="shop">Магазин</button><button type="button" class="nb" data-t="prof">Профиль</button><button type="button" class="nb" data-t="top">Топ</button><button type="button" class="nb" id="nbadmin" data-t="admin">Админ</button></nav>
 <main id="t-cases">
@@ -344,7 +344,7 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
   <div class="hero-line" aria-hidden="true"><i></i><span>✦</span><i></i></div>
   <p class="lead">Уппз бот, <span class="hl">улучшай</span> подарки и <span class="hl">выводи</span> их скорее!</p>
   <div class="onl hide" id="onl" role="status"><u></u><span id="onn">Онлайн: …</span></div></div>
-  <div class="cgrid"><button type="button" class="ctile" id="ctile"><img class="tcover" id="tcover" alt=""><span class="cn">Праздничный кейс</span><span class="cpr">★ 17</span></button><button type="button" class="ctile" id="dtile"><div class="tcover dcover"></div><span class="cn">Ежедневный кейс</span><span class="cpr" id="dtxt">Бесплатно</span></button><button type="button" class="ctile" id="ntile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ntile.jpg" alt=""><span class="cn">Кейс Нуб</span><span class="cpr">★ 25</span></button><button type="button" class="ctile" id="ltile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ltile.jpg" alt=""><span class="cn">Магнат</span><span class="cpr">★ 600</span></button><button type="button" class="ctile" id="xtile"><img class="tcover" src="https://avatars.mds.yandex.net/i?id=9dafb93ff7f06503abf6fc2a0d4ff4bd_sr-5234402-images-thumbs&amp;n=13" alt=""><span class="cn">Звезда</span><span class="cpr">★ 750</span></button><button type="button" class="ctile" id="ftile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ftile.jpg" alt=""><span class="cn">Кейс Свободы</span><span class="cpr">★ 300</span></button></div>
+  <div class="cgrid"><button type="button" class="ctile lux" id="ctile"><img class="tcover" id="tcover" alt=""><span class="cn">Праздничный кейс</span><span class="cpr">★ 17</span></button><button type="button" class="ctile lux" id="dtile"><div class="tcover dcover"></div><span class="cn">Ежедневный кейс</span><span class="cpr" id="dtxt">Бесплатно</span></button><button type="button" class="ctile lux" id="ntile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ntile.jpg" alt=""><span class="cn">Кейс Нуб</span><span class="cpr">★ 25</span></button><button type="button" class="ctile lux" id="ltile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ltile.jpg" alt=""><span class="cn">Магнат</span><span class="cpr">★ 700</span></button><button type="button" class="ctile lux" id="xtile"><img class="tcover" src="https://avatars.mds.yandex.net/i?id=9dafb93ff7f06503abf6fc2a0d4ff4bd_sr-5234402-images-thumbs&amp;n=13" alt=""><span class="cn">Звезда</span><span class="cpr">★ 750</span></button><button type="button" class="ctile lux" id="ftile"><img class="tcover" src="https://kzciovttxebewsnrcyzp.supabase.co/storage/v1/object/public/assets/tile_ftile.jpg" alt=""><span class="cn">Кейс Свободы</span><span class="cpr">★ 300</span></button></div>
   <div class="ov" id="ov2"><div class="modal">
   <div class="top"><span></span><button type="button" class="x" id="close2" aria-label="Закрыть">✕</button></div>
   <section class="case">
@@ -413,10 +413,10 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
       <h2 class="lux-h">Магнат</h2>
       <p class="sub">Золото, розы и редкие статуи. Крути и стань магнатом!</p>
       <div class="chances c8" id="chl"></div>
-      <div class="price">Цена одной прокрутки: ★ 600</div>
+      <div class="price">Цена одной прокрутки: ★ 700</div>
       <div class="win"><div class="pointer"></div><div class="strip" id="stripl"></div></div>
       <div class="res" id="resl" role="status"></div>
-      <button type="button" class="btn" id="spinl">Открыть кейс · 600 ★</button>
+      <button type="button" class="btn" id="spinl">Открыть кейс · 700 ★</button>
       <div class="bal" id="ball"></div>
     </section>
   </div></div>
@@ -439,7 +439,7 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
 <main id="t-quests" class="hide">
   <h2 style="margin:0 0 4px;font-size:26px;font-weight:700">Квесты</h2>
   <p style="color:var(--muted);margin:0">Выполняй задания и получай звёзды</p>
-  <div class="cgrid" style="margin-top:20px"><button type="button" class="ctile" id="qtile"><div class="qic">✈️</div><span class="cn">Подпишись на канал</span><span class="cpr" id="qtxt">★ 100</span></button><button type="button" class="ctile" id="stile"><div class="tcover catcover"></div><span class="cn">Бесплатно</span><span class="cpr">★ 10</span></button></div>
+  <div class="cgrid" style="margin-top:20px"><button type="button" class="ctile" id="qtile"><div class="qic">✈️</div><span class="cn">Подпишись на канал</span><span class="cpr" id="qtxt">★ 100</span></button><button type="button" class="ctile lux" id="stile"><div class="tcover catcover"></div><span class="cn">Бесплатно</span><span class="cpr">★ 10</span></button></div>
   <div class="ov" id="ov4"><div class="modal" style="max-width:360px;margin-top:12vh;text-align:center">
     <div class="top"><span></span><button type="button" class="x" id="close4" aria-label="Закрыть">✕</button></div>
     <div class="qic" style="width:110px;margin:0 auto 14px">✈️</div>
@@ -690,7 +690,7 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
-var PRICE=17, NPRICE=25, LPRICE=600, NAMES={bear:'Мишка',cake:'Торт',rose:'Розочка',heart:'Сердечко',rocket:'Ракета',trophy:'Кубок',statue:'Статуя',ring:'Круг',big_year:'Big Year',perfume:'Perfume Bottle',sakura:'Sakura Flower',hanging_star:'Hanging Star'}, ADMIN='67223754', S={accounts:[],cur:null}, mode='login', XPT=[0,60,140,240,360,500,660,840,1040,1260], SH=loadSH();
+var PRICE=17, NPRICE=25, LPRICE=700, NAMES={bear:'Мишка',cake:'Торт',rose:'Розочка',heart:'Сердечко',rocket:'Ракета',trophy:'Кубок',statue:'Статуя',ring:'Круг',big_year:'Big Year',perfume:'Perfume Bottle',sakura:'Sakura Flower',hanging_star:'Hanging Star'}, ADMIN='67223754', S={accounts:[],cur:null}, mode='login', XPT=[0,60,140,240,360,500,660,840,1040,1260], SH=loadSH();
 function $(i){return document.getElementById(i)}
 var FRI={};try{FRI=JSON.parse($('frimg').textContent)}catch(e){}
 
@@ -876,6 +876,7 @@ function fillInv(el,p){
   p=p||{};var s='',n=0;
   for(var k in NAMES){if(p[k]){n++;s+='<div class="it"><div class="pic '+k+'"></div><span>'+NAMES[k]+'</span><b>×'+p[k]+'</b>'+
     '<button type="button" class="sb" data-k="'+k+'" data-n="1">Продать · '+VAL[k]+' ★</button>'+
+    '<button type="button" class="sb sbw" data-k="'+k+'">Вывести</button>'+
     (p[k]>1?'<button type="button" class="sb sa" data-k="'+k+'" data-n="all">Все ×'+p[k]+' · '+(VAL[k]*p[k])+' ★</button>':'')+'</div>'}}
   el.innerHTML=n?s:'<div class="empty">Пока пусто. Открой кейс!</div>';
 }
@@ -991,7 +992,22 @@ function showContact(action){
 $('pay').addEventListener('click',function(){showContact('пополнить')});
 var ov8=$('ov8');
 function closeW(){ov8.classList.remove('open')}
-$('wd').addEventListener('click',function(){showContact('вывести')});
+function showWithdrawHint(){
+  var box=$('cbox');
+  if(!box){
+    box=document.createElement('div');box.id='cbox';
+    box.style.cssText='margin:10px auto 0;max-width:420px;padding:12px;border-radius:14px;background:#1b1530;border:1px solid #3d2f66;text-align:center';
+    $('bar').parentNode.insertBefore(box,$('bar').nextSibling);
+  }
+  box.innerHTML='';
+  var t=document.createElement('div');
+  t.style.cssText='color:#d9c8ff;font-size:14px;line-height:1.5';
+  t.appendChild(document.createTextNode('Чтобы вывести NFT, зайдите в профиль и нажмите «Вывести» у нужного NFT. NFT выводит наш банк '));
+  var u=document.createElement('b');u.textContent='@uppzbank';u.style.color='#ffd36b';t.appendChild(u);
+  t.appendChild(document.createTextNode('.'));
+  box.appendChild(t);
+}
+
 $('close8').addEventListener('click',closeW);
 ov8.addEventListener('click',function(e){if(e.target===ov8)closeW()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov8.classList.contains('open'))closeW()});
@@ -1087,7 +1103,7 @@ ovn.addEventListener('click',function(e){if(e.target===ovn)closeN()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ovn.classList.contains('open'))closeN()});
 
 /* Кейс Роскоши */
-var LW={trophy:50,ring:30,statue:20},lSpin=false,lIdx=3,lJ=0,ovl=$('ovl');
+var LW={trophy:75,ring:20,statue:5},lSpin=false,lIdx=3,lJ=0,ovl=$('ovl');
 var LC={big_year:'#ffb23e',perfume:'#d27dff',sakura:'#ff8fb1',hanging_star:'#6f95ff',statue:'#ffb23e',trophy:'#ffb23e',ring:'#d27dff',rose:'#d27dff',bear:'#6f95ff',rocket:'#6f95ff',heart:'#a9b4dc',cake:'#a9b4dc'};
 (function(){var h='';for(var k in LW)h+='<div style="--rc:'+LC[k]+'"><div class="pic '+k+'"></div>'+NAMES[k]+'<b>'+LW[k]+'%</b></div>';$('chl').innerHTML=h})();
 function lPick(){var t=0,k;for(k in LW)t+=LW[k];var r=Math.random()*t;for(k in LW){r-=LW[k];if(r<0)return k}return 'rocket'}
@@ -1139,7 +1155,7 @@ $('ltile').addEventListener('click',function(){
 });
 $('spinl').addEventListener('click',lOpen);
 $('aval').addEventListener('click',lOpen);
-var XW={hanging_star:50,trophy:50},XPRICE=750,xSpin=false,xIdx=3,xJ=0,ovx=$('ovx');
+var XW={hanging_star:30,trophy:70},XPRICE=750,xSpin=false,xIdx=3,xJ=0,ovx=$('ovx');
 (function(){var h='';for(var k in XW)h+='<div style="--rc:'+LC[k]+'"><div class="pic '+k+'"></div>'+NAMES[k]+'<b>'+XW[k]+'%</b></div>';$('chx').innerHTML=h})();
 function xPick(){var t=0,k;for(k in XW)t+=XW[k];var r=Math.random()*t;for(k in XW){r-=XW[k];if(r<0)return k}return 'trophy'}
 function buildStripX(win){
@@ -1420,7 +1436,7 @@ $('pmore').addEventListener('click',function(){var s=ov5.dataset.src;resolvePriz
 var armT=null,armBtn=null;
 function disarm(){if(armBtn){armBtn.classList.remove('arm');armBtn.textContent=armBtn.getAttribute('data-t')||armBtn.textContent;armBtn=null}clearTimeout(armT)}
 $('pinv').addEventListener('click',function(e){
-  var b=e.target.closest?e.target.closest('.sb'):null;if(!b)return;
+  var b=e.target.closest?e.target.closest('.sb'):null;if(!b||b.classList.contains('sbw'))return;
   var c=cur();if(!c)return;
   var k=b.getAttribute('data-k'),have=(c.prizes&&c.prizes[k])||0;if(!VAL[k]||!have)return;
   if(armBtn!==b){disarm();armBtn=b;b.setAttribute('data-t',b.textContent);b.classList.add('arm');b.textContent='Нажми ещё раз, чтобы продать';armT=setTimeout(disarm,3000);return}
@@ -1687,10 +1703,76 @@ function showAdmin(){
   $('apanel').classList.toggle('hide',!aOK);
   if(aOK)renderAdmin();
 }
+function openWithdraw(k){
+  var c=cur();if(!c){openM();return}
+  var box=$('wbox');
+  if(!box){
+    box=document.createElement('div');box.id='wbox';
+    box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99990;background:#150a29;border-top:1px solid #4a3585;padding:16px;border-radius:18px 18px 0 0;text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.6)';
+    document.body.appendChild(box);
+  }
+  box.innerHTML='';
+  var h=document.createElement('div');h.style.cssText='font-weight:700;margin-bottom:6px;font-size:16px';h.textContent='Вывод: '+NAMES[k];
+  var t=document.createElement('div');t.style.cssText='color:#d9c8ff;font-size:14px;margin-bottom:8px;line-height:1.4';
+  t.textContent='Вывод выполнит наш банк @uppzbank. Введи свой юз в Telegram, чтобы банк знал, кому отправить.';
+  var inp=document.createElement('input');inp.placeholder='Твой юз, например @nick';
+  inp.style.cssText='width:100%;margin:6px 0;padding:10px;border-radius:12px;border:1px solid #3d2f66;background:#0d0618;color:#fff;font-size:15px;box-sizing:border-box';
+  var go=document.createElement('button');go.type='button';go.className='btn';go.textContent='Вывести';
+  var msg=document.createElement('div');msg.style.cssText='margin-top:8px;font-size:13px;min-height:18px';
+  var cancel=document.createElement('button');cancel.type='button';cancel.textContent='Отмена';
+  cancel.style.cssText='margin-top:8px;background:none;border:0;color:#8a86a8;font-size:14px';
+  cancel.addEventListener('click',function(){box.remove()});
+  go.addEventListener('click',function(){
+    go.disabled=true;msg.style.color='';msg.textContent='Отправляю…';
+    sb.rpc('withdraw_nft',{p_token:tok(),p_item:k,p_tg:inp.value}).then(function(r){
+      go.disabled=false;
+      if(r.error){msg.style.color='#ff8fa0';msg.textContent=r.error.message;return}
+      toast('Заявка создана, скоро будет выведено');
+      box.remove();
+      syncMe();
+    });
+  });
+  box.appendChild(h);box.appendChild(t);box.appendChild(inp);box.appendChild(go);box.appendChild(msg);box.appendChild(cancel);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.sbw');
+  if(b&&b.dataset.k)openWithdraw(b.dataset.k);
+});
+
+function loadWithdraws(){
+  var box=$('wreq');
+  if(!box){
+    box=document.createElement('div');box.id='wreq';
+    box.style.cssText='margin:12px 0;padding:12px;border-radius:14px;background:#1b1530;border:1px solid #3d2f66';
+    $('apanel').insertBefore(box,$('apanel').firstChild);
+  }
+  sb.rpc('admin_withdrawals',{p_token:tok()}).then(function(r){
+    box.innerHTML='';
+    var h=document.createElement('div');h.style.cssText='font-weight:700;margin-bottom:8px';h.textContent='Заявки на вывод NFT';box.appendChild(h);
+    if(r.error){var er=document.createElement('div');er.style.color='#ff8fa0';er.textContent=r.error.message;box.appendChild(er);return}
+    if(!r.data||!r.data.length){var n=document.createElement('div');n.style.color='#8a86a8';n.textContent='Заявок нет.';box.appendChild(n);return}
+    r.data.forEach(function(q){
+      var row=document.createElement('div');row.style.cssText='border-top:1px solid #3d2f66;padding:10px 0;display:flex;gap:10px;align-items:center';
+      var img=document.createElement('img');img.src=q.image||'';img.alt='';
+      img.style.cssText='width:56px;height:56px;object-fit:contain;border-radius:10px;background:#0d0618;flex:none';
+      var txt=document.createElement('div');txt.style.cssText='flex:1;font-size:14px;line-height:1.5';
+      [ 'Юз: @'+q.tg, 'NFT: '+q.nft, 'Стоимость: '+q.value+' ★', 'Логин сайта: '+q.login ].forEach(function(line){
+        var d=document.createElement('div');d.textContent=line;txt.appendChild(d);
+      });
+      var done=document.createElement('button');done.type='button';done.className='btn';done.textContent='Выведено';
+      done.addEventListener('click',function(){
+        sb.rpc('admin_withdraw_done',{p_token:tok(),p_id:q.id}).then(function(x){if(x.error){toast(x.error.message)}loadWithdraws()});
+      });
+      row.appendChild(img);row.appendChild(txt);row.appendChild(done);box.appendChild(row);
+    });
+  });
+}
 function renderAdmin(){
   renderGifts();
   var b=SH.banned||[];
   $('blist').textContent=b.length?'Заблокированы: '+b.join(', '):'Заблокированных нет.';
+  loadWithdraws();
 }
 $('ago').addEventListener('click',function(){
   var m=$('agmsg');m.textContent='';
@@ -1909,6 +1991,6 @@ function renderShop(){
 $('shoff').addEventListener('click',function(){sb.rpc('set_frame',{p_token:tok(),p_frame:null}).then(function(){$('shmsg').textContent='';syncMe()})});
 })();
 </script>
-<div id="buildtag" style="position:fixed;left:4px;top:4px;z-index:99998;font:10px sans-serif;color:#8a86a8;opacity:.8;pointer-events:none">сборка 6</div>
+<div id="buildtag" style="position:fixed;left:4px;top:4px;z-index:99998;font:10px sans-serif;color:#8a86a8;opacity:.8;pointer-events:none">сборка 22</div>
 </body>
 </html>
