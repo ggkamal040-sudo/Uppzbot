@@ -439,14 +439,14 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
 <main id="t-quests" class="hide">
   <h2 style="margin:0 0 4px;font-size:26px;font-weight:700">Квесты</h2>
   <p style="color:var(--muted);margin:0">Выполняй задания и получай звёзды</p>
-  <div class="cgrid" style="margin-top:20px"><button type="button" class="ctile" id="qtile"><div class="qic">✈️</div><span class="cn">Подпишись на канал</span><span class="cpr" id="qtxt">★ 50</span></button><button type="button" class="ctile" id="stile"><div class="tcover catcover"></div><span class="cn">Бесплатно</span><span class="cpr">★ 10</span></button></div>
+  <div class="cgrid" style="margin-top:20px"><button type="button" class="ctile" id="qtile"><div class="qic">✈️</div><span class="cn">Подпишись на канал</span><span class="cpr" id="qtxt">★ 100</span></button><button type="button" class="ctile" id="stile"><div class="tcover catcover"></div><span class="cn">Бесплатно</span><span class="cpr">★ 10</span></button></div>
   <div class="ov" id="ov4"><div class="modal" style="max-width:360px;margin-top:12vh;text-align:center">
     <div class="top"><span></span><button type="button" class="x" id="close4" aria-label="Закрыть">✕</button></div>
     <div class="qic" style="width:110px;margin:0 auto 14px">✈️</div>
     <h2 style="margin:0 0 8px;font-size:24px">Подпишись на канал</h2>
-    <p class="sub">Подпишись на канал @UppzBot и получи 50 звёзд</p>
-    <a class="btn" id="qlink" href="https://t.me/UppzBot" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">Открыть канал</a>
-    <button type="button" class="btn" id="qget" style="background:var(--panel);border:1px solid var(--accent2)">Получить 50 ★</button>
+    <p class="sub">Подпишись на канал @Uppz_bots и получи 100 звёзд</p>
+    <a class="btn" id="qlink" href="https://t.me/Uppz_bots" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">Открыть канал</a>
+    <button type="button" class="btn" id="qget" style="background:var(--panel);border:1px solid var(--accent2)">Получить 100 ★</button>
     <div class="msg" id="qmsg" role="status"></div>
   </div></div>
   <div class="ov" id="ovu"><div class="modal" style="max-width:360px;margin-top:12vh;text-align:center">
@@ -470,8 +470,8 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
 <div class="ov" id="ov8"><div class="modal" style="max-width:360px;margin-top:14vh;text-align:center">
   <div class="top"><span></span><button type="button" class="x" id="close8" aria-label="Закрыть">✕</button></div>
   <h2 style="margin:0 0 10px;font-size:24px">Привет! 👋</h2>
-  <p class="sub">Хочешь вывести звёзды-NFT? Пиши на юз <b>@xyecoc</b>, буду рад пообщаться.</p>
-  <a class="btn" href="https://t.me/xyecoc" target="_blank" rel="noopener" style="display:block;text-decoration:none;box-sizing:border-box">Написать @xyecoc</a>
+  <p class="sub">Хочешь вывести звёзды-NFT? Пиши на юз <b>@Crypto</b>, буду рад пообщаться.</p>
+  <a class="btn" href="https://t.me/Crypto" target="_blank" rel="noopener" style="display:block;text-decoration:none;box-sizing:border-box">Написать @Crypto</a>
 </div></div>
 <div class="ov" id="ov7"><div class="modal" style="max-width:360px;margin-top:10vh;text-align:center">
   <div class="top"><span></span><button type="button" class="x" id="close7" aria-label="Закрыть">✕</button></div>
@@ -552,7 +552,7 @@ h1.hero-t{margin:0 0 12px;font-size:clamp(46px,14vw,84px);font-weight:900;line-h
 </main>
 <main id="t-shop" class="hide">
   <h2 style="margin:0 0 4px;font-size:28px;font-weight:800">Магазин ✨</h2>
-  <p style="color:var(--muted);margin:0">Рамки для аватарки по 50 ★. Купи и нажми «Применить»: твоя аватарка окажется внутри.</p>
+  <p style="color:var(--muted);margin:0">Рамки для аватарки по 100 ★. Купи и нажми «Применить»: твоя аватарка окажется внутри.</p>
   <div class="stat" style="margin:14px 0 0"><div class="k" id="shbal"></div></div>
   <button type="button" class="btn keep hide" id="shoff" style="margin:12px 0 0">Снять рамку</button>
   <div class="shgrid" id="shgrid"></div>
@@ -757,7 +757,7 @@ function toLocal(p){return {id:p.id,login:p.login,stars:p.stars||0,xp:p.xp||0,ba
 function tok(){try{return localStorage.getItem('uppz_token')||''}catch(x){return ''}}
 function setTok(t){try{if(t)localStorage.setItem('uppz_token',t);else localStorage.removeItem('uppz_token')}catch(x){}}
 function applyMe(d){
-  S.accounts=[{id:d.id,login:d.login,stars:d.stars||0,xp:d.xp||0,badge:d.badge||'',frame:d.frame||null,isAdmin:!!d.is_admin,prizes:d.prizes||{},owned:{},quests:{}}];
+  S.accounts=[{id:d.id,login:d.login,stars:d.stars||0,xp:d.xp||0,badge:d.badge||'',frame:d.frame||null,isAdmin:!!d.is_admin,prizes:d.prizes||{},owned:d.owned||{},quests:{sub:!!d.quest_sub},daily:d.last_daily?Date.parse(d.last_daily):0,}];
   S.cur=d.id;
 }
 function loadMe(){
@@ -964,10 +964,34 @@ function showPage(t){
   setNav(t);
 }
 Array.prototype.forEach.call(document.querySelectorAll('.nb'),function(b){b.addEventListener('click',function(){showPage(b.getAttribute('data-t'))})});
-$('pay').addEventListener('click',function(){$('paymsg').textContent='Пополнение пока недоступно.'});
+function copyText(t,btn){
+  var ok=false;
+  try{navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok=true}catch(e){}ta.remove()}
+  btn.textContent=ok?'Скопировано ✓':'Не удалось, скопируй вручную';
+  setTimeout(function(){btn.textContent='Скопировать @Crypto'},1600);
+}
+function showContact(action){
+  var box=$('cbox');
+  if(!box){
+    box=document.createElement('div');box.id='cbox';
+    box.style.cssText='margin:10px auto 0;max-width:420px;padding:12px;border-radius:14px;background:#1b1530;border:1px solid #3d2f66;text-align:center';
+    $('bar').parentNode.insertBefore(box,$('bar').nextSibling);
+  }
+  box.innerHTML='';
+  var t=document.createElement('div');
+  t.style.cssText='margin-bottom:8px;color:#d9c8ff;font-size:14px;line-height:1.4';
+  t.appendChild(document.createTextNode('Чтобы '+action+', напиши '));
+  var u=document.createElement('b');u.textContent='@Crypto';u.style.color='#ffd36b';t.appendChild(u);
+  t.appendChild(document.createTextNode(' в Telegram'));
+  var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Скопировать @Crypto';
+  b.addEventListener('click',function(){copyText('@Crypto',b)});
+  box.appendChild(t);box.appendChild(b);
+}
+$('pay').addEventListener('click',function(){showContact('пополнить')});
 var ov8=$('ov8');
 function closeW(){ov8.classList.remove('open')}
-$('wd').addEventListener('click',function(){ov8.classList.add('open');$('close8').focus()});
+$('wd').addEventListener('click',function(){showContact('вывести')});
 $('close8').addEventListener('click',closeW);
 ov8.addEventListener('click',function(e){if(e.target===ov8)closeW()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov8.classList.contains('open'))closeW()});
@@ -1080,7 +1104,7 @@ function syncMe(){
   var t=tok();
   if(!t||!cur())return Promise.resolve();
   return sb.rpc('me',{p_token:t}).then(function(r){
-    if(!r.error&&cur()){var c=cur();c.stars=r.data.stars;c.xp=r.data.xp;c.prizes=r.data.prizes||{};render()}
+    if(!r.error&&cur()){var c=cur();c.stars=r.data.stars;c.xp=r.data.xp;c.prizes=r.data.prizes||{};c.owned=r.data.owned||{};c.frame=r.data.frame||null;c.quests={sub:!!r.data.quest_sub};c.daily=r.data.last_daily?Date.parse(r.data.last_daily):0;render();tickDaily()}
   }).catch(function(){});
 }function lOpen(){
   var c=cur();
@@ -1236,30 +1260,31 @@ function buildStrip3(win){
 }
 function cOff3(idx,j){return $('strip3').parentNode.clientWidth/2-(idx*(TW+GAP)+TW/2)+j}
 function closeD(){ov3.classList.remove('open')}
-function dailyOpen(){toast('Этот кейс пока недоступен, скоро вернём');return;
+function dailyOpen(){
   var c=cur();
   if(!c){closeD();openM();return}
   if(dSpin)return;
   var l=dLeft(c);
   if(l>0){$('res3').textContent='Следующий кейс через '+fmt(l);return}
-  var rc=Math.min(.6,.3+.03*(lvl(c)-1)),win=Math.random()<rc?'rose':'bear',v=DV[win];
-  c.daily=Date.now();addXp(c,10);c.pending=win;c.pendSrc='daily';
-  c.hist=[win].concat(c.hist||[]).slice(0,20);save();
   dSpin=true;$('spin3').disabled=true;$('spin3').textContent='Крутим…';$('res3').textContent='Крутим…';
-  buildStrip3(win);
-  var s=$('strip3');
-  s.style.transition='none';s.style.transform='translateX('+cOff3(2,0)+'px)';
-  void s.offsetWidth;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dur=reduce?600:5200;
-  dIdx=WIN;dJ=(Math.random()-.5)*TW*.7;
-  s.style.transition='transform '+dur+'ms cubic-bezier(.12,.7,.1,1)';sndSpin(dur);
-  s.style.transform='translateX('+cOff3(WIN,dJ)+'px)';
-  setTimeout(function(){
-    dSpin=false;$('spin3').disabled=false;
-    $('res3').innerHTML='<div class="pic '+win+'" style="width:76px;height:76px;margin:0 auto 6px"></div>Выпало: '+NAMES[win]+'! 🎉';
-    render();tickDaily();showPrize(win,'daily');
-  },dur+150);
+  sb.rpc('daily_open',{p_token:tok()}).then(function(r){
+    if(r.error){dSpin=false;$('spin3').disabled=false;$('res3').textContent=r.error.message||'Ошибка';syncMe();return}
+    var win=r.data;
+    buildStrip3(win);
+    var s=$('strip3');
+    s.style.transition='none';s.style.transform='translateX('+cOff3(2,0)+'px)';
+    void s.offsetWidth;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dur=reduce?600:5200;
+    dIdx=WIN;dJ=(Math.random()-.5)*TW*.7;
+    s.style.transition='transform '+dur+'ms cubic-bezier(.12,.7,.1,1)';sndSpin(dur);
+    s.style.transform='translateX('+cOff3(WIN,dJ)+'px)';
+    setTimeout(function(){
+      dSpin=false;$('spin3').disabled=false;
+      $('res3').innerHTML='<div class="pic '+win+'" style="width:76px;height:76px;margin:0 auto 6px"></div>Выпало: '+NAMES[win]+'! 🎉';
+      c.daily=Date.now();render();tickDaily();showPrize(win,'daily');syncMe();
+    },dur+150);
+  });
 }
 buildStrip3('bear');
 $('dtile').addEventListener('click',function(){
@@ -1279,9 +1304,9 @@ function qDone(){var c=cur();return !!(c&&c.quests&&c.quests.sub)}
 function updQuest(){
   updU();
   var c=cur(),d=qDone();
-  $('qtxt').textContent=d?'✓ Выполнено':'★ 50';
+  $('qtxt').textContent=d?'✓ Выполнено':'★ 100';
   $('qget').disabled=d;
-  $('qget').textContent=d?'Награда получена ✓':(c?'Получить 50 ★':'Войти, чтобы получить');
+  $('qget').textContent=d?'Награда получена ✓':(c?'Получить 100 ★':'Войти, чтобы получить');
 }
 function closeQ(){ov4.classList.remove('open')}
 $('qtile').addEventListener('click',function(){ov4.classList.add('open');$('qmsg').textContent='';updQuest();$('close4').focus()});
@@ -1294,8 +1319,11 @@ $('qget').addEventListener('click',function(){
   if(!c){closeQ();openM();return}
   if(qDone())return;
   if(!qOpened){m.textContent='Сначала открой канал и подпишись.';return}
-  c.quests=c.quests||{};c.quests.sub=1;c.stars=(c.stars||0)+50;save();render();updQuest();
-  m.style.color='#7ee0a8';m.textContent='Начислено 50 ★';
+  sb.rpc('claim_quest',{p_token:tok(),p_quest:'sub'}).then(function(r){
+    if(r.error){m.style.color='#ff8fa0';m.textContent=r.error.message;return}
+    m.style.color='#7ee0a8';m.textContent='Начислено 100 ★';
+    syncMe().then(function(){updQuest()});
+  });
 });
 
 /* квест ОБНОВЛЕНИЕ: 20 ★ бесплатно, один раз на аккаунт */
@@ -1828,23 +1856,28 @@ function upConfetti(){
 $('upcases').addEventListener('click',function(){showPage('cases')});
 $('upgo').addEventListener('click',function(){
   var c=cur();if(!c||upBusy)return;
-  var m=$('upmsg');
+  var m=$('upmsg'),btn=$('upgo'),oldT=btn.textContent;
   if(!upF||!upT){m.style.color='';m.textContent='Выбери свой предмет и цель.';return}
   if(!c.prizes||!c.prizes[upF]){m.style.color='';m.textContent='Такого предмета нет.';return}
-  var ch=upChance(upF,upT),roll=Math.random()*100,win=roll<ch,f=upF,t=upT,wh=$('upwh'),a=roll*3.6,R=360*6+(360-a);
-  upBusy=true;$('upgo').disabled=true;$('upgo').textContent='Крутим…';m.style.color='';m.textContent='';$('upw').className='upw';
-  c.prizes[f]--;if(win){c.prizes[t]=(c.prizes[t]||0)+1}
-  save();
-  wh.style.transition='none';wh.style.transform='rotate(0deg)';void wh.offsetWidth;
-  wh.style.transition='transform 5s cubic-bezier(.1,.75,.1,1)';wh.style.transform='rotate('+R+'deg)';sndSpin(5000);
-  setTimeout(function(){
-    upBusy=false;$('upgo').disabled=false;
-    $('upw').className='upw '+(win?'win':'lose');sndUp(win);
-    if(win){m.style.color='#7ee0a8';m.textContent='Успех! Ты получил «'+NAMES[t]+'» 🎉';upConfetti()}
-    else{m.style.color='#ff6b86';m.textContent='Не повезло — «'+NAMES[f]+'» сгорел 💥'}
-    try{if(navigator.vibrate)navigator.vibrate(win?[60,40,60]:200)}catch(e){}
-    render();
-  },5200);
+  var f=upF,t=upT,wh=$('upwh'),ch=upChance(f,t);
+  upBusy=true;btn.disabled=true;btn.textContent='Крутим…';m.style.color='';m.textContent='';$('upw').className='upw';
+  sb.rpc('upgrade_item',{p_token:tok(),p_from:f,p_to:t}).then(function(r){
+    if(r.error){upBusy=false;btn.disabled=false;btn.textContent=oldT;m.style.color='#ff8fa0';m.textContent=r.error.message;return}
+    var win=!!r.data;
+    var roll=win?Math.random()*ch:ch+Math.random()*(100-ch);
+    var R=360*6+(360-roll*3.6);
+    wh.style.transition='none';wh.style.transform='rotate(0deg)';void wh.offsetWidth;
+    wh.style.transition='transform 5s cubic-bezier(.1,.75,.1,1)';wh.style.transform='rotate('+R+'deg)';sndSpin(5000);
+    setTimeout(function(){
+      upBusy=false;btn.disabled=false;btn.textContent=oldT;
+      $('upw').className='upw '+(win?'win':'lose');sndUp(win);
+      if(win){m.style.color='#7ee0a8';m.textContent='Успех! Ты получил «'+NAMES[t]+'» 🎉';upConfetti()}
+      else{m.style.color='#ff6b86';m.textContent='Не повезло — «'+NAMES[f]+'» сгорел 💥'}
+      try{if(navigator.vibrate)navigator.vibrate(win?[60,40,60]:200)}catch(x){}
+      upF=null;upT=null;
+      syncMe().then(function(){renderUp()});
+    },5200);
+  }).catch(function(x){upBusy=false;btn.disabled=false;btn.textContent=oldT;m.style.color='#ff8fa0';m.textContent='Ошибка: '+((x&&x.message)||x)});
 });
 
 var SHOP=[{"id": "pumpkin", "name": "Тыквенная ночь"}, {"id": "snow", "name": "Зимняя сказка"}, {"id": "beach", "name": "Райский пляж"}, {"id": "crown", "name": "Кристальная корона"}, {"id": "xmas", "name": "Рождество"}, {"id": "ghost", "name": "Призрачное пламя"}, {"id": "love", "name": "Любовь"}, {"id": "storm", "name": "Грозовая туча"}, {"id": "sakura", "name": "Сакура"}, {"id": "chains", "name": "Цепи короля"}, {"id": "gold", "name": "Золотая корона"}, {"id": "clover", "name": "Удача"}, {"id": "grave", "name": "Кладбище"}, {"id": "astral", "name": "Звёздное пламя"}, {"id": "autumn", "name": "Осенние листья"}, {"id": "gamer", "name": "Геймер"}],FPRICE=100;
@@ -1863,18 +1896,17 @@ function renderShop(){
     b.addEventListener('click',function(){
       var cc=cur(),m=$('shmsg');m.style.color='';
       if(!cc){openM();return}
-      if(!(cc.owned&&cc.owned[it.id])){
-        if((cc.stars||0)<FPRICE){m.textContent='Не хватает '+(FPRICE-(cc.stars||0))+' ★';return}
-        cc.stars-=FPRICE;cc.owned=cc.owned||{};cc.owned[it.id]=1;save();render();
-        m.style.color='#7ee0a8';m.textContent='Куплено! Теперь нажми «Применить».';return;
-      }
-      cc.frame=it.id;save();render();
-      m.style.color='#7ee0a8';m.textContent='Рамка применена ✨';
+      var own=!!(cc.owned&&cc.owned[it.id]);
+      sb.rpc(own?'set_frame':'buy_frame',{p_token:tok(),p_frame:it.id}).then(function(r){
+        if(r.error){m.style.color='#ff8fa0';m.textContent=r.error.message;return}
+        m.style.color='#7ee0a8';m.textContent=own?'Рамка применена ✨':'Куплено! Теперь нажми «Применить».';
+        syncMe();
+      });
     });
     d.appendChild(b);g.appendChild(d);
   });
 }
-$('shoff').addEventListener('click',function(){var cc=cur();if(!cc)return;cc.frame=null;save();render();$('shmsg').textContent=''});
+$('shoff').addEventListener('click',function(){sb.rpc('set_frame',{p_token:tok(),p_frame:null}).then(function(){$('shmsg').textContent='';syncMe()})});
 })();
 </script>
 <div id="buildtag" style="position:fixed;left:4px;top:4px;z-index:99998;font:10px sans-serif;color:#8a86a8;opacity:.8;pointer-events:none">сборка 6</div>
